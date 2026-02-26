@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard — GoodName Multimedia</title>
+    <meta name="description"
+        content="Your GoodName Multimedia client dashboard — manage galleries, bookings, and messages." />
+  <link rel="stylesheet" crossorigin href="/assets/dashboard-BuITUOUS.css">
+  <link rel="stylesheet" crossorigin href="/assets/index-BNjgh7q6.css">
+</head>
+
+<body>
+
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- ── Navigation ── -->
+    <nav class="navbar" id="navbar">
+        <a href="/" class="nav-brand">
+            <span class="nav-brand-text">Good<span class="nav-brand-accent">Name</span></span>
+        </a>
+        <div class="dash-nav-right">
+            <span class="dash-user-greeting" id="userGreeting">Welcome</span>
+            <button id="logoutBtn" class="btn btn-ghost">Logout</button>
+        </div>
+        <button class="nav-toggle" id="navToggle" aria-label="Toggle sidebar">
+            <span></span><span></span><span></span>
+        </button>
+    </nav>
+
+    <!-- ── Dashboard Layout ── -->
+    <div class="dashboard-layout">
+
+        <!-- ── Sidebar ── -->
+        <aside class="dash-sidebar" id="dashSidebar">
+            <div class="sidebar-section">
+                <div class="sidebar-label">Main</div>
+                <nav class="sidebar-nav">
+                    <a href="#" class="sidebar-link active" data-tab="overview">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <rect x="3" y="3" width="7" height="7" />
+                            <rect x="14" y="3" width="7" height="7" />
+                            <rect x="3" y="14" width="7" height="7" />
+                            <rect x="14" y="14" width="7" height="7" />
+                        </svg>
+                        Overview
+                    </a>
+                    <a href="#" class="sidebar-link" data-tab="galleries">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <rect x="3" y="3" width="18" height="18" rx="2" />
+                            <circle cx="8.5" cy="8.5" r="1.5" />
+                            <path d="m21 15-5-5L5 21" />
+                        </svg>
+                        My Galleries
+                    </a>
+                    <a href="#" class="sidebar-link" data-tab="bookings">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <rect x="3" y="4" width="18" height="18" rx="2" />
+                            <line x1="16" y1="2" x2="16" y2="6" />
+                            <line x1="8" y1="2" x2="8" y2="6" />
+                            <line x1="3" y1="10" x2="21" y2="10" />
+                        </svg>
+                        Bookings
+                    </a>
+                    <a href="#" class="sidebar-link" data-tab="messages">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+                        </svg>
+                        Messages
+                        <span class="sidebar-badge" id="msgBadge"></span>
+                    </a>
+                </nav>
+            </div>
+            <div class="sidebar-section">
+                <div class="sidebar-label">Account</div>
+                <nav class="sidebar-nav">
+                    <a href="#" class="sidebar-link" data-tab="settings">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <circle cx="12" cy="12" r="3" />
+                            <path
+                                d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+                        </svg>
+                        Settings
+                    </a>
+                </nav>
+            </div>
+        </aside>
+
+        <!-- ── Main Content ── -->
+        <main class="dash-main">
+
+            <!-- ═══ Overview Tab ═══ -->
+            <div class="dash-tab active" id="tab-overview">
+                <div class="dash-tab-header">
+                    <h1>Dashboard</h1>
+                    <p>Welcome to your client portal. Here's an overview of your account.</p>
+                </div>
+
+                <div class="dash-stats-grid">
+                    <div class="dash-stat-card card">
+                        <div class="dash-stat-icon"
+                            style="background: rgba(212,175,55,0.15); color: var(--color-accent);">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <rect x="3" y="3" width="18" height="18" rx="2" />
+                                <circle cx="8.5" cy="8.5" r="1.5" />
+                                <path d="m21 15-5-5L5 21" />
+                            </svg>
+                        </div>
+                        <div>
+                            <div class="dash-stat-value" id="statGalleries">0</div>
+                            <div class="dash-stat-label">Galleries</div>
+                        </div>
+                    </div>
+                    <div class="dash-stat-card card">
+                        <div class="dash-stat-icon"
+                            style="background: rgba(96,165,250,0.15); color: var(--color-info);">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <rect x="3" y="4" width="18" height="18" rx="2" />
+                                <line x1="16" y1="2" x2="16" y2="6" />
+                                <line x1="8" y1="2" x2="8" y2="6" />
+                                <line x1="3" y1="10" x2="21" y2="10" />
+                            </svg>
+                        </div>
+                        <div>
+                            <div class="dash-stat-value" id="statBookings">0</div>
+                            <div class="dash-stat-label">Bookings</div>
+                        </div>
+                    </div>
+                    <div class="dash-stat-card card">
+                        <div class="dash-stat-icon"
+                            style="background: rgba(74,222,128,0.15); color: var(--color-success);">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+                            </svg>
+                        </div>
+                        <div>
+                            <div class="dash-stat-value" id="statMessages">0</div>
+                            <div class="dash-stat-label">Messages</div>
+                        </div>
+                    </div>
+                    <div class="dash-stat-card card">
+                        <div class="dash-stat-icon"
+                            style="background: rgba(251,191,36,0.15); color: var(--color-warning);">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                            </svg>
+                        </div>
+                        <div>
+                            <div class="dash-stat-value">Active</div>
+                            <div class="dash-stat-label">Account Status</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dash-content-grid">
+                    <div class="dash-card card">
+                        <h3>Recent Activity</h3>
+                        <div class="activity-list" id="activityList">
+                            <div class="activity-empty">
+                                <p>No recent activity yet. Book a session to get started!</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="dash-card card">
+                        <h3>Upcoming Sessions</h3>
+                        <div class="upcoming-list" id="upcomingList">
+                            <div class="activity-empty">
+                                <p>No upcoming sessions. Ready to schedule one?</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ═══ Galleries Tab ═══ -->
+            <div class="dash-tab" id="tab-galleries">
+                <div class="dash-tab-header">
+                    <h1>My Galleries</h1>
+                    <p>View and download your photo galleries.</p>
+                </div>
+                <div class="dash-galleries-grid" id="galleriesList">
+                    <div class="dash-empty-state">
+                        <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="1" style="color: var(--color-text-muted);">
+                            <rect x="3" y="3" width="18" height="18" rx="2" />
+                            <circle cx="8.5" cy="8.5" r="1.5" />
+                            <path d="m21 15-5-5L5 21" />
+                        </svg>
+                        <h3>No Galleries Yet</h3>
+                        <p>Your photo galleries will appear here once your session is complete.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ═══ Bookings Tab ═══ -->
+            <div class="dash-tab" id="tab-bookings">
+                <div class="dash-tab-header"
+                    style="display:flex; justify-content:space-between; align-items:flex-start;">
+                    <div>
+                        <h1>Bookings</h1>
+                        <p>Manage your photography sessions.</p>
+                    </div>
+                    <button id="newBookingBtn" class="btn btn-primary">+ New Booking</button>
+                </div>
+
+                <!-- Booking Form -->
+                <div id="bookingFormWrapper" class="booking-form-wrapper card-glass hidden">
+                    <h3>Request a Session</h3>
+                    <form id="bookingForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label" for="bookingType">Session Type</label>
+                                <select id="bookingType" name="type" class="form-input" required>
+                                    <option value="">Select type...</option>
+                                    <option value="wedding">Wedding</option>
+                                    <option value="portrait">Portrait</option>
+                                    <option value="event">Event</option>
+                                    <option value="commercial">Commercial</option>
+                                    <option value="nature">Nature / Landscape</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="bookingDate">Preferred Date</label>
+                                <input type="date" id="bookingDate" name="date" class="form-input" required />
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="bookingLocation">Location</label>
+                            <input type="text" id="bookingLocation" name="location" class="form-input"
+                                placeholder="Event venue or address" />
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="bookingNotes">Additional Notes</label>
+                            <textarea id="bookingNotes" name="notes" class="form-input"
+                                placeholder="Special requests, ideas, or details..." rows="3"></textarea>
+                        </div>
+                        <div style="display:flex; gap: var(--space-md);">
+                            <button type="submit" class="btn btn-primary">Submit Request</button>
+                            <button type="button" id="cancelBooking" class="btn btn-ghost">Cancel</button>
+                        </div>
+                    </form>
+                </div>
+
+                <div id="bookingsList">
+                    <div class="dash-empty-state">
+                        <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="1" style="color: var(--color-text-muted);">
+                            <rect x="3" y="4" width="18" height="18" rx="2" />
+                            <line x1="16" y1="2" x2="16" y2="6" />
+                            <line x1="8" y1="2" x2="8" y2="6" />
+                            <line x1="3" y1="10" x2="21" y2="10" />
+                        </svg>
+                        <h3>No Bookings Yet</h3>
+                        <p>Click "+ New Booking" to request your first photography session.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ═══ Messages Tab ═══ -->
+            <div class="dash-tab" id="tab-messages">
+                <div class="dash-tab-header">
+                    <h1>Messages</h1>
+                    <p>Communicate directly with your photographer.</p>
+                </div>
+                <div class="messages-container card">
+                    <div class="messages-thread" id="messagesThread">
+                        <div class="activity-empty" style="padding: var(--space-4xl);">
+                            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="1" style="color: var(--color-text-muted);">
+                                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+                            </svg>
+                            <h3 style="border:none; padding:0; margin-top: var(--space-md);">No Messages Yet</h3>
+                            <p>Start a conversation with your photographer below.</p>
+                        </div>
+                    </div>
+                    <form class="message-input-form" id="messageForm">
+                        <input type="text" id="messageInput" class="form-input" placeholder="Type a message..." />
+                        <button type="submit" class="btn btn-primary">Send</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- ═══ Settings Tab ═══ -->
+            <div class="dash-tab" id="tab-settings">
+                <div class="dash-tab-header">
+                    <h1>Account Settings</h1>
+                    <p>Update your profile and security preferences.</p>
+                </div>
+
+                <form class="settings-form card-glass" id="settingsForm">
+                    <h3>Profile Information</h3>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label" for="settingsFirstName">First Name</label>
+                            <input type="text" id="settingsFirstName" class="form-input" />
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="settingsLastName">Last Name</label>
+                            <input type="text" id="settingsLastName" class="form-input" />
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="settingsEmail">Email Address</label>
+                        <input type="email" id="settingsEmail" class="form-input" disabled style="opacity:0.5;" />
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="settingsPhone">Phone Number</label>
+                        <input type="text" id="settingsPhone" class="form-input" />
+                    </div>
+                    <button type="submit" class="btn btn-primary">Save Changes</button>
+                </form>
+
+                <form class="settings-form card-glass" id="passwordForm" style="margin-top: var(--space-2xl);">
+                    <h3>Change Password</h3>
+                    <div class="form-group">
+                        <label class="form-label" for="currentPassword">Current Password</label>
+                        <input type="password" id="currentPassword" class="form-input" required />
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="newPassword">New Password</label>
+                        <input type="password" id="newPassword" class="form-input" required minlength="8" />
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="confirmNewPassword">Confirm New Password</label>
+                        <input type="password" id="confirmNewPassword" class="form-input" required />
+                    </div>
+                    <button type="submit" class="btn btn-primary">Update Password</button>
+                </form>
+            </div>
+
+        </main>
+    </div>
+
+    <script src="/src/js/nav.js"></script>
+    <script src="/src/js/dashboard.js"></script>
+</body>
+
+</html>
